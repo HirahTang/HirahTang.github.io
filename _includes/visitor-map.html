@@ -1,0 +1,34 @@
+{% comment %}
+  Visitor-location map (MapMyVisitors, the service formerly known as ClustrMaps).
+
+  Renders nothing at all unless site.mapmyvisitors.id is set in _config.yml, so the
+  footer is unchanged until a real site token exists.
+
+  The token is per-site: get it from https://www.mapmyvisitors.com by registering
+  this domain, then copy the value of the d= parameter out of the embed code they
+  give you. Do not reuse another site's token, or this map shows their visitors.
+
+  Note: the image is fetched from mapmyvisitors.com on every page view, so visitor
+  IP addresses are disclosed to that third party.
+{% endcomment %}
+
+{% assign mmv_id = site.mapmyvisitors.id | default: '' %}
+{% comment %}
+  Guard deliberately written as `default: ''` then `!= ''`. An empty string is TRUTHY
+  in Liquid, and implementations disagree on whether `nil != blank`, so neither a bare
+  truthiness test nor a blank test is safe here. Getting it wrong puts a broken image
+  with an empty d= on every page of the site.
+{% endcomment %}
+{% if mmv_id != '' %}
+  {% assign mmv_width = site.mapmyvisitors.width | default: 320 %}
+  {% assign mmv_cl = site.mapmyvisitors.cl | default: 'ffffff' %}
+  <div class="visitor-map" style="text-align:center; margin: 1.5em 0 0.5em;">
+    <a href="https://mapmyvisitors.com/web/{{ mmv_id }}"
+       title="Visitor map" rel="nofollow noopener" target="_blank">
+      <img src="https://mapmyvisitors.com/map.png?d={{ mmv_id }}&amp;cl={{ mmv_cl }}"
+           alt="Map of visitor locations"
+           loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+           style="width:100%; max-width:{{ mmv_width }}px; height:auto; display:inline-block;">
+    </a>
+  </div>
+{% endif %}

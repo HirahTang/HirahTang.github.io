@@ -122,6 +122,16 @@ include:
   - .htaccess
   - _pages
   - files
+# Visitor-location map shown in the site footer (MapMyVisitors, formerly ClustrMaps).
+# Leave id blank to hide the map entirely. To switch it on, register this domain at
+# https://www.mapmyvisitors.com and paste the d= value from their embed code below.
+# The map image is loaded from mapmyvisitors.com on every page view, which discloses
+# visitor IP addresses to that third party.
+mapmyvisitors:
+  id    :   # e.g. teCW9GNpXm22VYxGOKZxeEN78HFDHQFCl8fD9-xE-QQ  (yours, not another site's)
+  width : 320   # displayed width in px; jjgong.com renders at roughly 200
+  cl    : ffffff   # background colour of the map image
+
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
