@@ -128,9 +128,11 @@ include:
 # The map image is loaded from mapmyvisitors.com on every page view, which discloses
 # visitor IP addresses to that third party.
 mapmyvisitors:
-  id    :   # e.g. teCW9GNpXm22VYxGOKZxeEN78HFDHQFCl8fD9-xE-QQ  (yours, not another site's)
-  width : 320   # displayed width in px; jjgong.com renders at roughly 200
-  cl    : ffffff   # background colour of the map image
+  id    : J4d0r6pCikvKkaBnRtokaIw28qpkxo1E48zQ82wk7pc
+  mode  : script   # script = official map.js embed (bigger, sharp, ~72 KB of JS incl. jQuery)
+                   # image  = static map.png, no JS at all, but native size is only 180x112
+  width : 360      # max displayed width in px
+  cl    : ffffff   # background colour
 
 exclude:
   - "*.sublime-project"
