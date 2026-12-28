@@ -21,6 +21,12 @@
   </ul>
 </div>
 
-{% include visitor-map.html %}
+{% comment %}
+  Visitor map on the FRONT PAGE ONLY. The front page is _pages/about.md, which sets
+  permalink: / -- so page.url is exactly '/' there and nowhere else. Scoping it here
+  rather than inside the include keeps the include reusable if it is ever wanted
+  somewhere else too.
+{% endcomment %}
+{% if page.url == '/' %}{% include visitor-map.html %}{% endif %}
 
 <div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>

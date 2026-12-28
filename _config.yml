@@ -131,7 +131,7 @@ mapmyvisitors:
   id    : J4d0r6pCikvKkaBnRtokaIw28qpkxo1E48zQ82wk7pc
   mode  : script   # script = official map.js embed (bigger, sharp, ~72 KB of JS incl. jQuery)
                    # image  = static map.png, no JS at all, but native size is only 180x112
-  width : 360      # max displayed width in px
+  width : 280      # max displayed width in px
   cl    : ffffff   # background colour
 
 exclude:
