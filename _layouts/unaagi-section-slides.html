@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="{{ '/files/unaagi-section/' | relative_url }}">
+<title>UNAAGI</title>
+<!--
+  UNAAGI at the ML Section meeting: atom-level diffusion for amino-acid side chains, canonical and
+  non-canonical alike. Built on the live-slides template (../example shows every feature it offers).
+-->
+<link rel="stylesheet" href="runtime/reveal/reveal.css">
+<link rel="stylesheet" href="web/deck.css">
+</head>
+<body>
+<div class="reveal"><div class="slides"></div></div>
+
+<!-- the runtime -->
+<script src="runtime/reveal/reveal.js"></script>
+<script src="runtime/reveal/notes.js"></script>
+<script src="runtime/manim-web/manim-web.iife.js"></script>
+<script src="web/deck.js"></script>
+<script src="web/manim.js"></script>
+<script src="web/plots.js"></script>
+
+<!-- the 3D add-on: the task slide draws the MCL-1 / PUMA complex -->
+<script src="web/addons/molstar.js"></script>
+<script src="web/addons/cartoon.js"></script>
+<script src="web/addons/turntable.js"></script>
+<script src="web/addons/atoms.js"></script>
+
+<!-- data the slides read (window.DATA), written by tools/ -->
+<script src="data/amino_acids.js"></script>
+<script src="data/noncanonical.js"></script>
+<script src="data/puma_mcl1.js"></script>
+<script src="data/puma_dms.js"></script>
+<script src="data/dn7a_dms.js"></script>
+<script src="data/residues3d.js"></script>
+<script src="data/proteingym.js"></script>
+<script src="data/pg_structures.js"></script>
+
+<!-- the slides, in order -->
+<script>Deck.section(null)</script>
+<script src="slides/title.js"></script>
+<script src="slides/outline.js"></script>
+
+<script>Deck.section(1)</script>
+<script src="slides/alphabet.js"></script>
+<script src="slides/protein.js"></script>
+<!-- a shorter retelling of the alphabet slide (folded chain, beads, letters): the fuller one above is the
+     one we show, so this is kept for a tighter cut rather than deleted -->
+<script>Deck.hide('protein')</script>
+<script src="slides/noncanonical.js"></script>
+<script src="slides/task.js"></script>
+<script src="slides/dms.js"></script>
+
+<script>Deck.section(2)</script>
+<script src="slides/diffusion.js"></script>
+<script src="slides/model.js"></script>
+<script src="slides/virtual_nodes.js"></script>
+<!-- the architecture and the NOATOM padding: cut for time, kept for questions -->
+<script>Deck.hide('model'); Deck.hide('virtual-nodes')</script>
+
+<script>Deck.section(3)</script>
+<script src="slides/scoring.js"></script>
+<script src="slides/compare.js"></script>
+<script src="slides/results.js"></script>
+<script src="slides/proteingym.js"></script>
+
+<script>Deck.section(4)</script>
+<script src="slides/preference.js"></script>
+<script src="slides/lair.js"></script>
+
+<script>Deck.section(null)</script>
+<script src="slides/closing.js"></script>
+
+<script>Deck.start({ title: 'UNAAGI', smoothBack: '3d' });</script>
+</body>
+</html>
